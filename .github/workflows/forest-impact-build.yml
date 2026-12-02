@@ -23,5 +23,7 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci
+      - name: Audit locked dependencies (high / critical)
+        run: npm audit --audit-level=high
       - name: Build app (TypeScript + Vite)
         run: npm run build
