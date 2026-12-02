@@ -3,7 +3,7 @@ export const demo = {
   product: 'Forest Impact MIS',
   organization: 'Demo Organization',
   creator: 'Ourdo Indonesia',
-  disclaimer: 'Independent Ourdo portfolio demonstration for a fictional programme. All figures, people, locations, documents, and workflow outcomes are illustrative; no backend or live services are connected.'
+  disclaimer: 'This example was made by Ourdo Indonesia to show a possible programme monitoring workflow. The organisations, people, locations, documents and results are fictional. No live data, uploads or approvals are involved.'
 } as const;
 
 export const mis = {

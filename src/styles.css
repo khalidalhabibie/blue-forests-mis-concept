@@ -168,3 +168,20 @@ button:disabled{opacity:.52;cursor:not-allowed}
 @media(max-width:530px){.decision-page{padding:24px 16px 40px}.decision-heading h1{font-size:30px}.decision-heading p{font-size:13px}.decision-action h2{font-size:25px}.decision-action,.decision-result{padding:24px 21px}.decision-number strong{font-size:67px}.decision-progress-label{font-size:11px}.decision-facts{padding:22px 0;row-gap:19px}.decision-facts>div{padding:0 12px}.decision-facts>div:first-child,.decision-facts>div:nth-child(3){padding-left:0}.decision-facts strong{font-size:22px}.decision-facts span{font-size:11px}.decision-body{padding-top:26px}.decision-indicator-row{grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:15px 0}.decision-indicator-name{grid-column:1/-1}.decision-indicator-bar{grid-column:1}.decision-indicator-row .badge{grid-column:2}.decision-indicator-row .decision-row-link,.decision-indicator-row .decision-row-muted{grid-column:1/-1}.decision-section-head h2{font-size:20px}.decision-section-head{align-items:flex-start;flex-direction:column}.decision-bottom{align-items:flex-start;flex-direction:column}}
 
 @media(prefers-reduced-motion:reduce){.sidebar,.primary-button,.secondary-button{transition:none!important}html:focus-within{scroll-behavior:auto}}
+
+/* Demo disclosure: visible context, detailed explanation only when requested. */
+.sidebar-foot{font-size:11px;line-height:1.55}
+.sidebar-foot>span{color:#a9c6d0}
+.demo-details{margin-top:8px}
+.demo-details summary{width:fit-content;cursor:pointer;list-style-position:inside;color:#cee4ea;font-weight:650;font-size:11px;text-underline-offset:3px}
+.demo-details summary:hover{text-decoration:underline}
+.demo-details summary:focus-visible{outline:2px solid #8ed0e1;outline-offset:3px}
+.demo-details p{color:#b0c7cf;font-size:11px;line-height:1.65;margin:9px 0 0;max-width:260px}
+.topbar .environment-tag{display:inline-flex;align-items:center;text-transform:none;letter-spacing:0;border:1px solid #d7e5e9;background:#f6fafb;color:#4b7481;border-radius:999px;padding:5px 11px;font-size:11px;font-weight:700}
+@media(max-width:700px){
+ .topbar .environment-tag{display:inline-flex;font-size:10px;padding:5px 8px;white-space:nowrap}
+ .topbar .origin-link{display:none}
+ .topbar-right{gap:8px}
+ .topbar-left{min-width:0;gap:9px}
+ .topbar-title{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+}
