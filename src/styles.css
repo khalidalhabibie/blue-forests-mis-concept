@@ -230,3 +230,41 @@ button:disabled{opacity:.52;cursor:not-allowed}
   .site-context-photo{height:170px}
   .knowledge-photo{height:165px}
 }
+
+/* Achievement trend: time-positioned reporting, never interpolate missing observations. */
+.trend-panel{min-height:0}
+.trend-panel .section-heading{align-items:center;gap:12px}
+.trend-panel .section-heading h2{font-size:19px;letter-spacing:-.035em}
+.trend-period{font-size:12px;color:#667e88;font-weight:650;white-space:nowrap}
+.trend-summary{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid #e7eef0;padding:4px 0 16px;margin-bottom:12px}
+.trend-summary>div{display:flex;flex-direction:column;gap:3px}
+.trend-summary strong{font:750 35px/1.12 Manrope,'DM Sans',sans-serif;letter-spacing:-.055em;color:#164456;font-variant-numeric:tabular-nums}
+.trend-summary strong small{font-size:16px;font-weight:650;letter-spacing:0}
+.trend-summary span{font-size:12px;color:#667f89;line-height:1.5}
+.trend-summary .trend-summary-target{text-align:right;align-items:flex-end}
+.trend-summary-target strong{font:750 15px/1.35 'DM Sans',sans-serif;letter-spacing:-.01em;color:#286453}
+.trend-legend{display:flex;align-items:center;gap:20px;font-size:11px;color:#5b7682;padding:3px 0 0}
+.trend-legend span{display:inline-flex;align-items:center;gap:7px}
+.trend-legend i{width:20px;height:0;border-top:3px solid #0b6f98}
+.trend-legend .trend-legend-target{border-top:2px dashed #438572}
+.trend-chart{width:100%;height:auto;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin}
+.trend-chart svg{width:100%;min-width:620px;height:auto;max-height:265px;display:block;overflow:visible}
+.trend-chart .trend-axis-value,.trend-chart .trend-month{font:12px 'DM Sans',sans-serif;fill:#526a75}
+.trend-chart .trend-month-missing{fill:#9aaeb5}
+.trend-chart .trend-target-label{font:700 12px 'DM Sans',sans-serif;fill:#34735f}
+.trend-chart .trend-latest-label{font:750 14px 'DM Sans',sans-serif;fill:#0b6488}
+.trend-data-note{margin:8px 0 0;font-size:12px;line-height:1.55;color:#68808a}
+.trend-scroll-hint{display:none;color:#69848f;font-size:11px;margin:0}
+@media(max-width:700px){
+ .trend-panel .section-heading{align-items:flex-start;flex-wrap:wrap}
+ .trend-summary{align-items:flex-start;gap:11px}
+ .trend-summary strong{font-size:29px}
+ .trend-summary .trend-summary-target{max-width:45%}
+ .trend-summary-target strong{font-size:14px}
+ .trend-summary span{font-size:11px}
+ .trend-scroll-hint{display:block;margin:4px 0 0}
+}
+@media(max-width:390px){
+ .trend-summary{flex-direction:column;gap:13px}
+ .trend-summary .trend-summary-target{align-items:flex-start;text-align:left;max-width:none}
+}
