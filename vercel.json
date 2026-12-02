@@ -1,0 +1,24 @@
+{
+  "rewrites": [
+    {
+      "source": "/dashboard",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/programs/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/indicators/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/landscapes",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/field/:path*",
+      "destination": "/index.html"
+    }
+  ]
+}
