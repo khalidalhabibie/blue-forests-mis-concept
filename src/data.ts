@@ -3,7 +3,7 @@ export const demo = {
   product: 'Forest Impact MIS',
   organization: 'Demo Organization',
   creator: 'Ourdo Indonesia',
-  disclaimer: 'Independent Ourdo portfolio demonstration for a fictional programme. All figures, people, locations, documents, and workflow outcomes are illustrative; no backend or live services are connected.'
+  disclaimer: 'This example was made by Ourdo Indonesia to show a possible programme monitoring workflow. The organisations, people, locations, documents and results are fictional. No live data, uploads or approvals are involved.'
 } as const;
 
 export const mis = {
@@ -14,7 +14,7 @@ export const mis = {
   output: 'Mangrove habitat restored and monitored',
   reportingPeriod: '2026',
   indicators: [
-    { id: 'mangrove-rehabilitation', name: 'Mangrove rehabilitation area', code: 'CRP.O1.01', unit: 'ha', baseline: 120, target: 300, achievement: 218, progress: 72.7, status: 'On track', trend: [120, 138, 157, 181, 198, 218], description: 'Area of mangrove habitat rehabilitated across project sites.' },
+    { id: 'mangrove-rehabilitation', name: 'Mangrove rehabilitation area', code: 'CRP.O1.01', unit: 'ha', baseline: 120, target: 300, achievement: 218, progress: 72.7, status: 'On track', trend: [{ month: 'Jan', value: 120 }, { month: 'Feb', value: 138 }, { month: 'Mar', value: 157 }, { month: 'Apr', value: 181 }, { month: 'May', value: 198 }, { month: 'Jun', value: null }, { month: 'Jul', value: null }, { month: 'Aug', value: 218 }], description: 'Area of mangrove habitat rehabilitated across project sites.' },
     { id: 'mangrove-survival', name: 'Mangrove survival rate', code: 'CRP.O1.02', unit: '%', baseline: 71, target: 85, achievement: 86, progress: 101.2, status: 'On track', trend: [71, 74, 76, 79, 83, 86], description: 'Share of planted mangroves surviving during monitoring.' },
     { id: 'community-monitoring', name: 'Community monitoring groups active', code: 'CRP.O2.01', unit: 'groups', baseline: 2, target: 12, achievement: 8, progress: 66.7, status: 'Needs attention', trend: [2, 3, 4, 5, 7, 8], description: 'Community groups regularly conducting site monitoring.' },
     { id: 'households-engaged', name: 'Coastal households engaged', code: 'CRP.O2.02', unit: 'households', baseline: 80, target: 650, achievement: 482, progress: 74.2, status: 'On track', trend: [80, 145, 220, 304, 391, 482], description: 'Households participating in restoration and resilience activities.' }
