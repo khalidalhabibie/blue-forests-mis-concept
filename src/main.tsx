@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { Activity, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, CheckCircle2, ChevronDown, ChevronRight, ClipboardCheck, Clock3, FileImage, FileText, FolderOpen, Globe2, Info, Layers3, LayoutDashboard, Leaf, MapPin, Menu, Navigation, Paperclip, Plus, Send, ShieldCheck, TrendingUp, UploadCloud, Users, X } from 'lucide-react';
+import { Activity, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, CheckCircle2, ChevronDown, ChevronRight, ClipboardCheck, Clock3, FileImage, FileText, FolderOpen, Globe2, Info, Layers3, LayoutDashboard, Leaf, MapPin, Menu, Paperclip, Plus, Send, ShieldCheck, TrendingUp, UploadCloud, Users, X } from 'lucide-react';
 import { demo, mis, type Site, type Indicator } from './data';
 import './styles.css';
 import { media } from './media';
@@ -169,8 +169,96 @@ function TrendChart(){
     </svg>
   </div>;
 }
-function MockMap({compact=false,onSelect,selectedId='site-a'}:{compact?:boolean,onSelect?:(s:Site)=>void,selectedId?:string}){return <div className={`mock-map ${compact?'compact':''}`}><div className="map-water"/><div className="map-land land-one"/><div className="map-land land-two"/><div className="map-land land-three"/><div className="map-channel channel-one"/><div className="map-channel channel-two"/><div className="map-road road-one"/><div className="map-road road-two"/><div className="map-road road-three"/><div className="map-pattern"/><div className="map-label label-makassar">DEMO WATERS</div><div className="map-label label-sulawesi">ILLUSTRATIVE LAND</div><div className="map-label label-coast">COASTAL LANDSCAPE</div><div className="map-compass"><Navigation size={17}/> N</div>{mis.sites.map(s=><button key={s.id} className={`map-marker ${selectedId===s.id?'selected':''}`} style={{left:`${s.x}%`,top:`${s.y}%`}} onClick={()=>onSelect?.(s)} title={`${s.name} — ${s.subtitle}`} aria-label={`Select ${s.name}: ${s.subtitle}`} aria-pressed={selectedId===s.id}><span className="pin-core"/>{!compact&&<span className="pin-label">{s.name}</span>}</button>)}{compact&&<span className="map-floating-label">3 connected sites</span>}<div className="map-scale">NOT TO SCALE</div></div>}
-function Landscapes({go}:{go:(r:Route)=>void}){const [site,setSite]=React.useState<Site>(mis.sites[0]);return <div className="page landscape-page"><div className="page-intro"><div><div className="eyebrow">SPATIAL EXPLORER</div><h1>South Sulawesi landscape</h1><p>Connect sites, activities, indicator progress, and evidence in place.</p></div><Badge tone="blue">3 monitored sites</Badge></div><div className="context-strip landscape-context" aria-label="Illustrative landscape context"><div><span>Landscape</span><strong>{mis.landscape.name}</strong></div><div><span>Project</span><strong>{mis.project.name}</strong></div><div><span>Indicator</span><strong>{mis.indicators[0].name}</strong></div><div><span>Period</span><strong>{mis.reportingPeriod} · sample</strong></div></div><div className="explorer"><div className="explorer-map"><MockMap selectedId={site.id} onSelect={setSite}/><div className="layer-control"><div><Layers3 size={17}/><strong>Map preview</strong></div><p className="layer-disclaimer">Site markers are interactive. GIS layers, zoom, and spatial analysis are not available in this illustration.</p></div></div><aside className="site-panel"><div className="site-panel-top"><div className="eyebrow">SELECTED SITE</div><h2>{site.name}</h2><p>{site.subtitle}</p><div className="site-coordinates"><MapPin size={15}/>{site.coordinates}</div></div><div className="site-panel-body"><div className="site-context"><span>LANDSCAPE</span><strong>{mis.landscape.name}</strong><span>RELATED PROJECT</span><strong>{mis.project.name}</strong></div><div className="site-progress"><div><span>Mangrove rehabilitation progress</span><strong>{site.progress}%</strong></div><Progress value={site.progress}/><small>{site.area} ha mapped at this site</small></div><div className="site-metrics"><div><Activity size={18}/><strong>{site.activities}</strong><span>Activities</span></div><div><Users size={18}/><strong>{site.beneficiaries}</strong><span>Beneficiaries</span></div><div><Paperclip size={18}/><strong>{site.evidence}</strong><span>Evidence</span></div></div><div className="site-evidence"><span>CONNECTED RECORDS</span><strong>{site.id==='site-a'?'Field Survey — Site A.pdf':site.id==='site-b'?'Community Monitoring Report.pdf':'Coastal transect survey'}</strong><p>Spatial evidence links reported results to this location.</p></div><button className="primary-button full" onClick={()=>go('indicator')}>View linked indicator <ArrowRight size={16}/></button></div></aside></div><div className="map-explainer"><Info size={16}/> Conceptual illustration only. Site markers and coordinates are fictional; this is not georeferenced GIS data.</div><div className="page-footer">Forest Impact MIS · Sample data only · No live services</div></div>}
+function MockMap({onSelect,selectedId='site-a'}:{onSelect?:(site:Site)=>void,selectedId?:string}){
+  return <div className="landscape-schematic">
+    <svg viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <rect width="800" height="480" fill="#dce9eb"/>
+      <path d="M315 -60 C418 15 415 94 501 133 C566 163 550 235 642 254 C713 270 717 362 865 395 L870 530 L295 530 C269 462 312 424 265 360 C211 286 273 244 237 195 C186 126 263 51 315 -60 Z" fill="#c6d7c7"/>
+      <path d="M392 -30 C460 74 434 110 505 151 C573 186 571 245 644 267 C706 286 754 362 824 386" fill="none" stroke="#99b5ac" strokeWidth="2" strokeDasharray="6 9" opacity=".8"/>
+      <path d="M344 -10 C388 76 333 139 374 210 C427 282 388 340 448 412 C482 451 469 478 491 510" fill="none" stroke="#e6f1ec" strokeWidth="24" strokeLinecap="round"/>
+      <path d="M344 -10 C388 76 333 139 374 210 C427 282 388 340 448 412 C482 451 469 478 491 510" fill="none" stroke="#9bbfc0" strokeWidth="1.5" strokeDasharray="3 9"/>
+      <path d="M138 35 C197 82 144 151 181 195 M70 250 C156 205 140 309 201 365 M195 414 C247 389 229 452 283 469" fill="none" stroke="#f1f7f5" strokeWidth="2.5" strokeLinecap="round" opacity=".6"/>
+      <text x="78" y="96" fill="#577a83" fontSize="16" fontWeight="600" letterSpacing="1.5">COASTAL WATERS</text>
+      <text x="592" y="98" fill="#668875" fontSize="16" fontWeight="600" letterSpacing="1.5">LAND AREA</text>
+    </svg>
+    <div className="landscape-diagram-note"><Layers3 size={15}/> Illustrative site arrangement</div>
+    {mis.sites.map((s,index)=><button
+      type="button"
+      key={s.id}
+      className={`landscape-diagram-marker ${selectedId===s.id?'selected':''}`}
+      style={{left:`${s.x}%`,top:`${s.y}%`}}
+      aria-pressed={selectedId===s.id}
+      aria-label={`Select ${s.name}: ${s.subtitle}`}
+      onClick={()=>onSelect?.(s)}
+    ><span className="landscape-marker-number">{index+1}</span><span className="landscape-marker-name">{s.name}</span></button>)}
+    <div className="landscape-diagram-scale">NOT TO SCALE</div>
+  </div>;
+}
+
+function Landscapes({go}:{go:(route:Route)=>void}){
+  const [site,setSite]=React.useState<Site>(mis.sites[0]);
+  const sampleEvidence=mis.evidence.filter(record=>record.siteId===site.id);
+  return <div className="page landscape-v2">
+    <header className="landscape-v2-heading">
+      <div className="eyebrow">LANDSCAPES</div>
+      <div className="landscape-title-row">
+        <div><h1>{mis.landscape.name}</h1><p>Explore site activities, reported area and supporting records from the example coastal programme.</p></div>
+        <span className="landscape-v2-period">2026 · Sample data</span>
+      </div>
+    </header>
+    <div className="landscape-v2-intro">
+      <figure className="landscape-v2-photo">
+        <img src={media.mangroveAerial.image} alt={media.mangroveAerial.alt} width={1260} height={750} loading="lazy" decoding="async"/>
+        <figcaption>Reference photograph · <a href={media.mangroveAerial.source} target="_blank" rel="noopener noreferrer">Tom Fisk / Pexels</a></figcaption>
+      </figure>
+      <div className="landscape-v2-intro-text">
+        <span>COASTAL RESILIENCE PROGRAM</span>
+        <h2>Three sites to monitor</h2>
+        <p>Each site has its own activities and reported results. Choose a site below to inspect its sample records.</p>
+        <div className="landscape-v2-overview"><strong>{mis.sites.reduce((sum,current)=>sum+current.area,0)} ha</strong><span>Reported area across the three example sites</span></div>
+      </div>
+    </div>
+    <section className="landscape-site-selector" aria-labelledby="landscape-selector-title">
+      <div className="landscape-site-selector-heading"><div><h2 id="landscape-selector-title">Site overview</h2><p>Select a site to inspect its reporting details.</p></div><span>{mis.sites.length} sites</span></div>
+      <div className="landscape-site-list" role="group" aria-label="Choose a site">
+        {mis.sites.map((item,index)=><button key={item.id} type="button" className={`landscape-site-choice ${site.id===item.id?'selected':''}`} aria-pressed={site.id===item.id} onClick={()=>setSite(item)}>
+          <span className="landscape-choice-index">{String(index+1).padStart(2,'0')}</span>
+          <span className="landscape-choice-name"><strong>{item.name}</strong><small>{item.subtitle}</small></span>
+          <span className="landscape-choice-progress">{item.progress}%</span>
+        </button>)}
+      </div>
+    </section>
+    <div className="landscape-workspace">
+      <section className="landscape-map-section" aria-label="Conceptual site diagram">
+        <div className="landscape-map-head"><h2>Site arrangement</h2><span>Conceptual diagram</span></div>
+        <MockMap onSelect={setSite} selectedId={site.id}/>
+        <p className="landscape-map-caption"><Info size={15}/> The markers show a fictional arrangement, not actual coordinates, GIS boundaries or field locations.</p>
+      </section>
+      <aside className="landscape-detail" aria-label="Selected site information" aria-live="polite">
+        <div className="landscape-detail-head"><div><span>SELECTED SITE</span><h2>{site.name}</h2><p>{site.subtitle}</p></div><Badge tone={site.status==='On track'?'green':'amber'}>{site.status}</Badge></div>
+        <div className="landscape-detail-area"><strong>{site.area}<small> ha</small></strong><span>Area reported at this example site</span></div>
+        <div className="landscape-detail-progress">
+          <div><span>Site progress</span><strong>{site.progress}%</strong></div>
+          <Progress value={site.progress} label={`${site.name} rehabilitation progress`}/>
+        </div>
+        <dl className="landscape-detail-stats">
+          <div><dt>Activities</dt><dd>{site.activities}</dd></div>
+          <div><dt>Beneficiaries</dt><dd>{site.beneficiaries}</dd></div>
+          <div><dt>Evidence records</dt><dd>{site.evidence}</dd></div>
+        </dl>
+        <div className="landscape-evidence-details">
+          <h3>Example evidence</h3>
+          {sampleEvidence.length
+            ? <ul>{sampleEvidence.map(record=><li key={record.id}><FileText size={16}/><span>{record.name}<small>{record.status} · Metadata only</small></span></li>)}</ul>
+            : <p>No example document metadata is linked to this site.</p>}
+        </div>
+        <button type="button" className="landscape-detail-action" onClick={()=>go('indicator')}>Open programme indicator <ArrowRight size={16}/></button>
+        <p className="landscape-detail-note">Opens a programme-level review example, not a site-specific approval.</p>
+      </aside>
+    </div>
+    <div className="page-footer">Forest Impact MIS · Sample data · No live GIS services</div>
+  </div>;
+}
 function FieldSubmission({go}:{go:(r:Route)=>void}){const [achievement,setAchievement]=React.useState('86');const [notes,setNotes]=React.useState('Survival count from August monitoring transects.');const [files,setFiles]=React.useState<string[]>([]);const [status,setStatus]=React.useState('Draft');const [site,setSite]=React.useState('Site A');const validAchievement=achievement.trim()!==''&&Number.isFinite(Number(achievement))&&Number(achievement)>=0&&Number(achievement)<=100;return <div className="field-page"><div className="field-top"><button onClick={()=>go('dashboard')} aria-label="Back to overview"><ArrowLeft size={21}/></button><span>Field evidence</span><span className="field-mode">DEMO</span></div><div className="field-content"><div className="field-header"><div className="field-header-icon"><UploadCloud size={24}/></div><div className="eyebrow">PROGRAM TEAM / NEW SUBMISSION</div><h1>Field evidence preview</h1><p>Explore how an achievement and supporting information could be submitted. Nothing is uploaded or saved.</p></div><p className="field-step-summary"><Info size={16}/> One-screen example: enter an achievement, choose optional evidence, then preview a simulated submission.</p><div className="field-form"><div className="form-section-title"><span>01</span><strong>Context</strong></div><label>Project<div className="input-wrap"><select disabled><option>{mis.project.name}</option></select><ChevronDown size={17}/></div></label><label>Location / site<div className="input-wrap"><select value={site} onChange={e=>setSite(e.target.value)}>{mis.sites.map(s=><option key={s.id}>{s.name}</option>)}</select><ChevronDown size={17}/></div></label><div className="location-confirm"><MapPin size={16}/> {site}, {mis.landscape.name}</div><div className="form-section-title second"><span>02</span><strong>Achievement</strong></div><label>Indicator<div className="input-wrap"><select disabled><option>Mangrove survival rate</option></select><ChevronDown size={17}/></div></label><div className="field-two"><label>Reporting period<div className="input-wrap"><select disabled><option>August 2026</option></select><ChevronDown size={17}/></div></label><label>Achievement<div className="achievement-input"><input type="number" inputMode="decimal" min="0" max="100" step="0.1" aria-invalid={!validAchievement} value={achievement} onChange={e=>setAchievement(e.target.value)}/><span>%</span></div></label></div><div className="target-context"><TrendingUp size={16}/><span>2026 target <strong>85%</strong></span><span className="target-separator">·</span><span>Current entry <strong>{achievement || '0'}%</strong></span></div>{!validAchievement&&<p className="field-error" role="alert">Enter a percentage between 0 and 100 to continue.</p>}<div className="form-section-title second"><span>03</span><strong>Evidence & notes</strong></div><label className="upload-zone"><input type="file" multiple accept="image/*,.pdf,.geojson" onChange={e=>setFiles(Array.from(e.target.files||[]).map(f=>f.name))}/><span><UploadCloud size={23}/></span><strong>Add photo or file</strong><small>Choose local files to preview filenames only · no upload</small></label>{files.length>0&&<div className="attached-files">{files.map(f=><div key={f}><Paperclip size={15}/>{f}</div>)}</div>}<label>Field notes<textarea rows={4} value={notes} onChange={e=>setNotes(e.target.value)} placeholder="Add observations from the site…"/></label><div className="field-status" role="status" aria-live="polite"><ShieldCheck size={17}/><div><strong>{status==='Submitted preview'?'Submission simulated':status==='Draft preview'?'Draft preview':'Demo form ready'}</strong><span>{status==='Submitted preview'?'Local preview only. No data was sent, uploaded, or stored.':'Inputs exist only in this browser session and reset on refresh.'}</span></div></div><div className="field-actions"><button className="secondary-button" disabled={!validAchievement} onClick={()=>setStatus('Draft preview')}>Preview draft</button><button className="primary-button" disabled={!validAchievement} onClick={()=>setStatus('Submitted preview')}><Send size={16}/> Simulate submit</button></div></div><p className="field-disclaimer">Forest Impact MIS · Fictional demonstration · No upload, backend, or persistent storage</p></div></div>}
 
 createRoot(document.getElementById('root')!).render(<App/>);
