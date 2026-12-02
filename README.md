@@ -28,6 +28,10 @@ npm run build
 npm run preview
 ```
 
+## Photography
+
+Real contextual mangrove photography is used in selected programme views. See [PHOTOGRAPHY.md](PHOTOGRAPHY.md) for original sources, Pexels licensing, and the distinction between reference photographs and fictional programme evidence.
+
 ## Example pages
 
 | Path | Purpose |
