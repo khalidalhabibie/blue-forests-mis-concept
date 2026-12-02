@@ -11,7 +11,7 @@ A front-end concept for **Custom Data & Monitoring Systems**. It uses React 19, 
 - Management dashboard and KPI/attention queue
 - Program and project details, indicators, activities, beneficiaries, and sample knowledge notes
 - Monitoring and evaluation review **simulation** (local state only)
-- Conceptual landscape illustration with interactive fictional site markers (**not georeferenced GIS**)
+- Site register with selectable fictional monitoring sites, reported totals, linked sample activities and evidence metadata (**no GIS map or coordinates**)
 - Field evidence form **simulation** (local filenames only, no upload or storage)
 
 ## Running locally
@@ -39,7 +39,7 @@ Real contextual mangrove photography is used in selected programme views. See [P
 | `/dashboard` | Management overview and review queue |
 | `/programs/coastal-resilience` | Program and project detail |
 | `/indicators/mangrove-rehabilitation` | Indicator and evidence review **preview** |
-| `/landscapes` | Illustrated landscape/site view |
+| `/landscapes` | Site register, selected-site details and sample record counts |
 | `/field/evidence` | Field submission **preview** |
 
 ## Demo limitations and data safety
@@ -47,7 +47,8 @@ Real contextual mangrove photography is used in selected programme views. See [P
 - Source values are in [`src/data.ts`](src/data.ts); no real people, field records, or location datasets are provided.
 - Review buttons affect only the current React component state; they do not approve evidence, update dashboards, send notifications, or leave an audit trail.
 - Choosing a file displays its filename locally. The file is **not** uploaded, stored, or sent anywhere.
-- The map is drawn with CSS. Its geometry, markers, and labels are fictional and **not to scale**. There is no real basemap, spatial analysis, or GIS layers.
+- The landscape view intentionally has no basemap or fabricated site locations. The fictional dataset includes no verified coordinates, site boundaries, spatial analysis or live GIS layers.
+- Site-level activity and evidence counts in the dataset are illustrative summary totals; the site detail lists only the sample records for which metadata exists. No document bytes are attached.
 - Single-option context fields are disabled rather than presented as working filters. This is a deliberately constrained demonstration, not a production application.
 - The repo history retains the original project slug and commits. Rebranding app copy does not rewrite history or certify any earlier material for public distribution.
 

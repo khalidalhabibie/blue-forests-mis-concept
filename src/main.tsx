@@ -1,6 +1,6 @@
 import React from 'react';
 import { createRoot } from 'react-dom/client';
-import { Activity, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, CheckCircle2, ChevronDown, ChevronRight, ClipboardCheck, Clock3, FileImage, FileText, FolderOpen, Globe2, Info, Layers3, LayoutDashboard, Leaf, MapPin, Menu, Paperclip, Plus, Send, ShieldCheck, TrendingUp, UploadCloud, Users, X } from 'lucide-react';
+import { Activity, ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, Check, CheckCircle2, ChevronDown, ChevronRight, ClipboardCheck, Clock3, FileImage, FileText, FolderOpen, Globe2, Info, LayoutDashboard, Leaf, MapPin, Menu, Paperclip, Plus, Send, ShieldCheck, TrendingUp, UploadCloud, Users, X } from 'lucide-react';
 import { demo, mis, type Site, type Indicator } from './data';
 import './styles.css';
 import { media } from './media';
@@ -169,92 +169,100 @@ function TrendChart(){
     </svg>
   </div>;
 }
-function MockMap({onSelect,selectedId='site-a'}:{onSelect?:(site:Site)=>void,selectedId?:string}){
-  return <div className="landscape-schematic">
-    <svg viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
-      <rect width="800" height="480" fill="#dce9eb"/>
-      <path d="M315 -60 C418 15 415 94 501 133 C566 163 550 235 642 254 C713 270 717 362 865 395 L870 530 L295 530 C269 462 312 424 265 360 C211 286 273 244 237 195 C186 126 263 51 315 -60 Z" fill="#c6d7c7"/>
-      <path d="M392 -30 C460 74 434 110 505 151 C573 186 571 245 644 267 C706 286 754 362 824 386" fill="none" stroke="#99b5ac" strokeWidth="2" strokeDasharray="6 9" opacity=".8"/>
-      <path d="M344 -10 C388 76 333 139 374 210 C427 282 388 340 448 412 C482 451 469 478 491 510" fill="none" stroke="#e6f1ec" strokeWidth="24" strokeLinecap="round"/>
-      <path d="M344 -10 C388 76 333 139 374 210 C427 282 388 340 448 412 C482 451 469 478 491 510" fill="none" stroke="#9bbfc0" strokeWidth="1.5" strokeDasharray="3 9"/>
-      <path d="M138 35 C197 82 144 151 181 195 M70 250 C156 205 140 309 201 365 M195 414 C247 389 229 452 283 469" fill="none" stroke="#f1f7f5" strokeWidth="2.5" strokeLinecap="round" opacity=".6"/>
-      <text x="78" y="96" fill="#577a83" fontSize="16" fontWeight="600" letterSpacing="1.5">COASTAL WATERS</text>
-      <text x="592" y="98" fill="#668875" fontSize="16" fontWeight="600" letterSpacing="1.5">LAND AREA</text>
-    </svg>
-    <div className="landscape-diagram-note"><Layers3 size={15}/> Illustrative site arrangement</div>
-    {mis.sites.map((s,index)=><button
-      type="button"
-      key={s.id}
-      className={`landscape-diagram-marker ${selectedId===s.id?'selected':''}`}
-      style={{left:`${s.x}%`,top:`${s.y}%`}}
-      aria-pressed={selectedId===s.id}
-      aria-label={`Select ${s.name}: ${s.subtitle}`}
-      onClick={()=>onSelect?.(s)}
-    ><span className="landscape-marker-number">{index+1}</span><span className="landscape-marker-name">{s.name}</span></button>)}
-    <div className="landscape-diagram-scale">NOT TO SCALE</div>
-  </div>;
-}
-
 function Landscapes({go}:{go:(route:Route)=>void}){
   const [site,setSite]=React.useState<Site>(mis.sites[0]);
-  const sampleEvidence=mis.evidence.filter(record=>record.siteId===site.id);
-  return <div className="page landscape-v2">
-    <header className="landscape-v2-heading">
-      <div className="eyebrow">LANDSCAPES</div>
-      <div className="landscape-title-row">
-        <div><h1>{mis.landscape.name}</h1><p>Explore site activities, reported area and supporting records from the example coastal programme.</p></div>
-        <span className="landscape-v2-period">2026 · Sample data</span>
+  const activities=mis.activities.filter(record=>record.siteId===site.id);
+  const documents=mis.evidence.filter(record=>record.siteId===site.id);
+  const totalArea=mis.sites.reduce((sum,entry)=>sum+entry.area,0);
+
+  return <div className="page landscape-register-page">
+    <header className="landscape-register-heading">
+      <p className="landscape-heading-context">Coastal Resilience Program / Landscapes</p>
+      <div className="landscape-heading-row">
+        <div>
+          <h1>{mis.landscape.name}</h1>
+          <p>Site monitoring · {mis.reportingPeriod} reporting period</p>
+        </div>
+        <div className="landscape-heading-total">
+          <strong>{totalArea} <small>ha</small></strong>
+          <span>Reported area across {mis.sites.length} example sites</span>
+        </div>
       </div>
     </header>
-    <div className="landscape-v2-intro">
-      <figure className="landscape-v2-photo">
-        <img src={media.mangroveAerial.image} alt={media.mangroveAerial.alt} width={1260} height={750} loading="lazy" decoding="async"/>
-        <figcaption>Reference photograph · <a href={media.mangroveAerial.source} target="_blank" rel="noopener noreferrer">Tom Fisk / Pexels</a></figcaption>
-      </figure>
-      <div className="landscape-v2-intro-text">
-        <span>COASTAL RESILIENCE PROGRAM</span>
-        <h2>Three sites to monitor</h2>
-        <p>Each site has its own activities and reported results. Choose a site below to inspect its sample records.</p>
-        <div className="landscape-v2-overview"><strong>{mis.sites.reduce((sum,current)=>sum+current.area,0)} ha</strong><span>Reported area across the three example sites</span></div>
-      </div>
-    </div>
-    <section className="landscape-site-selector" aria-labelledby="landscape-selector-title">
-      <div className="landscape-site-selector-heading"><div><h2 id="landscape-selector-title">Site overview</h2><p>Select a site to inspect its reporting details.</p></div><span>{mis.sites.length} sites</span></div>
-      <div className="landscape-site-list" role="group" aria-label="Choose a site">
-        {mis.sites.map((item,index)=><button key={item.id} type="button" className={`landscape-site-choice ${site.id===item.id?'selected':''}`} aria-pressed={site.id===item.id} onClick={()=>setSite(item)}>
-          <span className="landscape-choice-index">{String(index+1).padStart(2,'0')}</span>
-          <span className="landscape-choice-name"><strong>{item.name}</strong><small>{item.subtitle}</small></span>
-          <span className="landscape-choice-progress">{item.progress}%</span>
-        </button>)}
-      </div>
-    </section>
-    <div className="landscape-workspace">
-      <section className="landscape-map-section" aria-label="Conceptual site diagram">
-        <div className="landscape-map-head"><h2>Site arrangement</h2><span>Conceptual diagram</span></div>
-        <MockMap onSelect={setSite} selectedId={site.id}/>
-        <p className="landscape-map-caption"><Info size={15}/> The markers show a fictional arrangement, not actual coordinates, GIS boundaries or field locations.</p>
+
+    <div className="landscape-register-workspace">
+      <section className="landscape-register" aria-labelledby="landscape-register-title">
+        <div className="landscape-register-section-heading">
+          <h2 id="landscape-register-title">Site register</h2>
+          <span>{mis.sites.length} sites</span>
+        </div>
+        <div className="landscape-register-column-labels" aria-hidden="true">
+          <span>Site</span><span>Area</span><span>Status</span>
+        </div>
+        <div className="landscape-register-rows" role="group" aria-label="Select a monitoring site">
+          {mis.sites.map(entry=><button
+            type="button"
+            key={entry.id}
+            className={`landscape-register-row ${entry.id===site.id?'is-selected':''}`}
+            aria-pressed={entry.id===site.id}
+            aria-label={`${entry.name}, ${entry.subtitle}. Reported area ${entry.area} hectares. ${entry.status}.`}
+            onClick={()=>setSite(entry)}
+          >
+            <span className="landscape-register-name"><strong>{entry.name}</strong><small>{entry.subtitle}</small></span>
+            <span className="landscape-register-area">{entry.area} ha</span>
+            <span className="landscape-register-status">{entry.status}</span>
+          </button>)}
+        </div>
+        <p className="landscape-register-note">Locations are fictional. No site coordinates or georeferenced boundaries are supplied in this dataset.</p>
       </section>
-      <aside className="landscape-detail" aria-label="Selected site information" aria-live="polite">
-        <div className="landscape-detail-head"><div><span>SELECTED SITE</span><h2>{site.name}</h2><p>{site.subtitle}</p></div><Badge tone={site.status==='On track'?'green':'amber'}>{site.status}</Badge></div>
-        <div className="landscape-detail-area"><strong>{site.area}<small> ha</small></strong><span>Area reported at this example site</span></div>
-        <div className="landscape-detail-progress">
-          <div><span>Site progress</span><strong>{site.progress}%</strong></div>
-          <Progress value={site.progress} label={`${site.name} rehabilitation progress`}/>
+
+      <section className="landscape-inspector" aria-labelledby="landscape-site-title">
+        <div className="landscape-inspector-heading">
+          <div>
+            <span className="landscape-inspector-kicker">Site details</span>
+            <h2 id="landscape-site-title" aria-live="polite" aria-atomic="true">{site.name}</h2>
+            <p>{site.subtitle}</p>
+          </div>
+          <span className="landscape-inspector-state">{site.status}</span>
         </div>
-        <dl className="landscape-detail-stats">
-          <div><dt>Activities</dt><dd>{site.activities}</dd></div>
-          <div><dt>Beneficiaries</dt><dd>{site.beneficiaries}</dd></div>
-          <div><dt>Evidence records</dt><dd>{site.evidence}</dd></div>
+        <dl className="landscape-inspector-summary">
+          <div><dt>Reported area</dt><dd>{site.area} <small>ha</small></dd></div>
+          <div><dt>Site progress</dt><dd>{site.progress}<small>%</small></dd></div>
+          <div><dt>Households engaged</dt><dd>{site.beneficiaries}</dd></div>
         </dl>
-        <div className="landscape-evidence-details">
-          <h3>Example evidence</h3>
-          {sampleEvidence.length
-            ? <ul>{sampleEvidence.map(record=><li key={record.id}><FileText size={16}/><span>{record.name}<small>{record.status} · Metadata only</small></span></li>)}</ul>
-            : <p>No example document metadata is linked to this site.</p>}
+        <div className="landscape-inspector-progress"><Progress value={site.progress} label={`${site.name} rehabilitation progress`}/></div>
+
+        <section className="landscape-record-section" aria-labelledby="landscape-activity-title">
+          <div className="landscape-record-heading">
+            <h3 id="landscape-activity-title">Activities</h3>
+            <span>{activities.length} shown / {site.activities} reported</span>
+          </div>
+          {activities.length
+            ? <ul className="landscape-record-list">{activities.map(entry=><li key={entry.name}>
+                <div><strong>{entry.name}</strong><span>{entry.date}</span></div>
+                <span className="landscape-record-state">{entry.status}</span>
+              </li>)}</ul>
+            : <p className="landscape-record-empty">No sample activity entries are available for this site.</p>}
+        </section>
+
+        <section className="landscape-record-section" aria-labelledby="landscape-document-title">
+          <div className="landscape-record-heading">
+            <h3 id="landscape-document-title">Document entries</h3>
+            <span>{documents.length} shown / {site.evidence} reported</span>
+          </div>
+          {documents.length
+            ? <ul className="landscape-record-list">{documents.map(record=><li key={record.id}>
+                <div><strong>{record.name}</strong><span>{record.type} · {record.date} · {record.status}</span></div>
+              </li>)}</ul>
+            : <p className="landscape-record-empty">No sample document entries are available for this site.</p>}
+        </section>
+
+        <p className="landscape-record-clarification">Reported totals are example summary values. Only the listed records have sample metadata; no document files are attached.</p>
+        <div className="landscape-inspector-bottom">
+          <button className="landscape-programme-link" type="button" onClick={()=>go('indicator')}>View programme indicator <ArrowRight size={15}/></button>
+          <span>Programme-wide example, not a site approval</span>
         </div>
-        <button type="button" className="landscape-detail-action" onClick={()=>go('indicator')}>Open programme indicator <ArrowRight size={16}/></button>
-        <p className="landscape-detail-note">Opens a programme-level review example, not a site-specific approval.</p>
-      </aside>
+      </section>
     </div>
     <div className="page-footer">Forest Impact MIS · Sample data · No live GIS services</div>
   </div>;
